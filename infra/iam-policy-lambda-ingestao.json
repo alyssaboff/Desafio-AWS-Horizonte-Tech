@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LerObjetosRaw",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::horizonte-tech-alessandra-boff-2026/raw/*"
+    },
+    {
+      "Sid": "ListarPrefixoManifestoIdempotencia",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::horizonte-tech-alessandra-boff-2026",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "trusted/ingestao_manifesto/*"
+        }
+      }
+    },
+    {
+      "Sid": "RegistrarEstadoIdempotencia",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::horizonte-tech-alessandra-boff-2026/trusted/ingestao_manifesto/*"
+    },
+    {
+      "Sid": "LogsCloudWatchLambda",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:836986223993:log-group:/aws/lambda/horizonte-ingestao-raw:*"
+    }
+  ]
+}
